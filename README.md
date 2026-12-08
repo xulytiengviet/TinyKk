@@ -1,3 +1,35 @@
-# TinyKk
+# TinyKk — Vietnamese Small Language System (LLS) v0.1
 
-Vietnamese small language system — research integration of KokaKola, KiFa, Base27 and Student ternary Transformer. Independent of Viettel/NVIDIA. Development bootstrap.
+Independent research framework inspired by Viettel AI & NVIDIA VAI-1.3 ([paper](https://arxiv.org/abs/2612.05507v1)), not affiliated with the authors. Goal: small high-quality Vietnamese language models via CVNSS4.0, Base27, ternary weights, KiFa and KokaKola.
+
+## Quick start
+Python 3.12, Git, Node 22, PyTorch CPU or CUDA. Run from repository root:
+
+```sh
+python scripts/bootstrap.py
+python -m pip install -r requirements.txt
+node scripts/ecosystem.mjs
+node scripts/prepare.cjs data/smoke.jsonl runs/unicode unicode
+python train_tiny.py --data runs/unicode/dataset.json --out runs/B0 --steps 60
+```
+
+For the CVNSS branch, keep the supplied private converter outside Git (copy to private/converter.cjs or set CVNSS_CONVERTER to its absolute path). Exact SHA-256 is pinned; no converter distribution.
+
+```sh
+node scripts/prepare.cjs data/smoke.jsonl runs/cvnss cvnss
+python train_tiny.py --data runs/cvnss/dataset.json --out runs/B1 --steps 60
+```
+
+Each run writes actual tensor checkpoints, dev metrics, final test metrics, trit5 NPZ and packed-model parity. Use a new output directory each run. To use existing Student-compatible base or teacher, supply --base-manifest or --teacher-manifest pointing to a matching TinyKk checkpoint JSON. Teacher is optional, not automatically stronger. OPD is skipped without it. For inference with the upstream engine: `python vendor/Student/infer.py --root runs/B1 --mode trit --ids "[283]" --count 32` (returns IDs, not verified text).
+
+## KK language
+Build pinned KokaKola according to vendor/kokakola/kk/README.md (Stack/GHC/Alex/native toolchain). From vendor/kokakola run `stack exec koka -- -e ../../kk/trit-contract.kk` (expected 4). Verify vocabulary with `node kk/check-vocabulary.cjs /absolute/path/to/converter.js`. The KK contract is not a native training backend; compiler build is not certified here.
+
+## Scope
+- [Pinned sources](upstreams.lock.json): Student, KiFa, B27, TriNet, VAI, KokaKola, Trit Engine, optional Vcorplus and Tokenizer (`python scripts/bootstrap.py --all`).
+- [Architecture](docs/ARCHITECTURE.md) and [data schema](docs/DATA.md).
+- Student neural network (286 IDs, 96 dims, 4 layers, 256 context), not the VAI toy categorical model.
+- Smoke fixtures are not a trained high-quality Vietnamese LLM. TinyKk still needs licensed real CPT/SFT/RLVR data, independent tests, stronger teacher, real KK/native kernel integration, MTP and deployment work.
+- B0/B1 output names above are run labels; each run contains dense and QAT checkpoints, enabling four-way ablation. Initial model is random unless supplied base.
+
+Respect each upstream license and dataset rights. No model weights, converter, Vcorplus corpus or third-party data are redistributed by this initial integration.

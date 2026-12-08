@@ -2,11 +2,14 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const root=path.resolve(__dirname,'..'),lock=require('../upstreams.lock.json');
 const converter=path.resolve(process.env.CVNSS_CONVERTER||path.join(root,'private/converter.cjs'));
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-assert.equal(sha(converter),lock.converter_sha256,'converter hash mismatch');
-process.env.CVNSS_CONVERTER=converter;
-const c=require(converter);assert(c.selfTest().ok);
-const {encode,decode}=require('../vendor/Student/prepare.cjs');
 const mode=process.argv[4]||'cvnss';assert(['cvnss','unicode'].includes(mode));
+let c,encode,decode;
+if(mode==='cvnss'){
+  assert.equal(sha(converter),lock.converter_sha256,'converter hash mismatch');
+  process.env.CVNSS_CONVERTER=converter;
+  c=require(converter);assert(c.selfTest().ok);
+  ({encode,decode}=require('../vendor/Student/prepare.cjs'));
+}
 const source=process.argv[2]||path.join(root,'data/smoke.jsonl'),out=process.argv[3]||path.join(root,'runs/prepared');
 const raw=s=>Array.from(Buffer.from(s),b=>b+27);
 function ids(s){assert.equal(typeof s,'string');assert(s.isWellFormed());if(mode==='unicode')return [283,...raw(s),284];
@@ -30,5 +33,5 @@ for(const line of fs.readFileSync(source,'utf8').split(/\r?\n/).filter(x=>x.trim
   data[r.split].push({...r,ids:t,mask,prefix,bytes:Buffer.byteLength(text)});
 }
 for(const split of Object.keys(data))assert(data[split].length,'empty '+split);
-fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'dataset.json'),JSON.stringify({mode,converter_sha256:sha(converter),input_sha256:sha(source),data}));
-console.log(JSON.stringify({mode,splits:Object.fromEntries(Object.entries(data).map(([k,v])=>[k,v.length])),converter:c.audit()}));
+fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'dataset.json'),JSON.stringify({mode,converter_sha256:mode==='cvnss'?sha(converter):null,input_sha256:sha(source),data}));
+console.log(JSON.stringify({mode,splits:Object.fromEntries(Object.entries(data).map(([k,v])=>[k,v.length])),converter:c?c.audit():null}));
