@@ -1,0 +1,464 @@
+{
+  "schema": "cvnss.shared-library/1",
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "principle": "Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI.",
+  "contract": "specs/unified-ecosystem.v1.json",
+  "converter": {
+    "version": "5.0.0-audit-safe",
+    "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+    "local_self_test": {
+      "passed": 23,
+      "total": 23,
+      "base_rows": 758,
+      "patch_entries": 336,
+      "ambiguity_groups": 56,
+      "critical_collisions": 5,
+      "silent_reverse_overwrites": 0
+    },
+    "distribution": "No uploaded converter bytes published; use licensed local source."
+  },
+  "policy": {
+    "scope": "Curated relevant repositories, not every account repository. Catalog candidate descriptions are intended integration roles, not implemented capabilities.",
+    "reuse": "Registry first; reuse reviewed upstream revisions through adapters; no implicit downloads or execution.",
+    "compatibility": "Keep raw CQN, ambiguity and explicit provenance; feature IDs portable only with frozen fingerprint; token, phoneme, syntax, model, wire and native ABIs separate.",
+    "promotion": "Requires license review, pinned commit and content hashes, conformance fixtures, independent test and target runtime evidence.",
+    "trust": "No automatic authorization or side effects from language/model output."
+  },
+  "projects": [
+    {
+      "repo": "CVNSS4.0",
+      "layer": "foundation",
+      "field": "DNA ngôn ngữ",
+      "bridge": "CQN ↔ CVN/CVSS; candidates",
+      "status": "audit-safe oracle",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/CVNSS4.0"
+    },
+    {
+      "repo": "B27",
+      "layer": "foundation",
+      "field": "Codec / Base27",
+      "bridge": "UTF-8 / ký hiệu ↔ digit/trit",
+      "status": "codec reference",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/B27"
+    },
+    {
+      "repo": "trit-engine",
+      "layer": "foundation",
+      "field": "Toán học tính toán",
+      "bridge": "digit/trit → kernel",
+      "status": "research backend",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/trit-engine"
+    },
+    {
+      "repo": "TinyKk",
+      "layer": "foundation",
+      "field": "Trí tuệ cấu trúc",
+      "bridge": "CQN → 4 feature IDs",
+      "status": "frozen ABI 2",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/TinyKk"
+    },
+    {
+      "repo": "vinano",
+      "layer": "model",
+      "field": "Huấn luyện / chưng cất",
+      "bridge": "feature rows → model sinh",
+      "status": "existing TinyKk adapter",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/vinano"
+    },
+    {
+      "repo": "kifa",
+      "layer": "inference",
+      "field": "Suy luận chuỗi",
+      "bridge": "candidate lattice → ranked paths",
+      "status": "existing lattice integration",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/kifa"
+    },
+    {
+      "repo": "Vcorplus",
+      "layer": "data",
+      "field": "Ngữ liệu học",
+      "bridge": "licensed corpus → train/dev/test",
+      "status": "pinned corpus v1",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/Vcorplus"
+    },
+    {
+      "repo": "kokakola",
+      "layer": "compiler",
+      "field": "Compiler native",
+      "bridge": "CVNSS syntax → Koka typed core",
+      "status": "KK v0.2 reference",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/kokakola",
+      "ref": "kk/v0.2"
+    },
+    {
+      "repo": "Tinytrit",
+      "layer": "foundation",
+      "field": "Tính toán tam phân / VSA",
+      "bridge": "trit → VSA / BitNet kernels",
+      "status": "Trinity upstream reference; adapter not verified",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/Tinytrit"
+    },
+    {
+      "repo": "bilascript",
+      "layer": "compiler",
+      "field": "Ngôn ngữ lập trình",
+      "bridge": "CVNSS keywords → AST → JS",
+      "status": "v4 frontend; separate keyword IDs",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/bilascript",
+      "ref": "Babylscript1_7R2_BRANCH"
+    },
+    {
+      "repo": "vLLM-ESP32-S3",
+      "layer": "edge",
+      "field": "Microcontroller LLM",
+      "bridge": "exported tokens/weights → MCU inference",
+      "status": "device reference; separate model ABI",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/vLLM-ESP32-S3"
+    },
+    {
+      "repo": "bila-g2p",
+      "layer": "speech",
+      "field": "Ngữ âm học",
+      "bridge": "CQN/CVSS → phoneme candidates",
+      "status": "middleware; SEA-G2P backend required",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/bila-g2p"
+    },
+    {
+      "repo": "B27-G2P",
+      "layer": "speech",
+      "field": "Ngữ âm học native",
+      "bridge": "CVSS syllable → phoneme",
+      "status": "offline SDK; unknown explicit",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/B27-G2P"
+    },
+    {
+      "repo": "Tokenizer",
+      "layer": "linguistic",
+      "field": "NLP / signal IR",
+      "bridge": "syllable → token / phoneme IR",
+      "status": "separate token ABI",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/Tokenizer"
+    },
+    {
+      "repo": "Student",
+      "layer": "model",
+      "field": "TinyLLM",
+      "bridge": "tokens → neural scores",
+      "status": "legacy pinned baseline",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/Student"
+    },
+    {
+      "repo": "TriNet",
+      "layer": "linguistic",
+      "field": "Biểu diễn âm tiết",
+      "bridge": "text → spans / candidate graph",
+      "status": "existing candidate graph",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/TriNet"
+    },
+    {
+      "repo": "BilaKey_PC",
+      "layer": "application",
+      "field": "Bộ gõ Windows",
+      "bridge": "input sequence → CQN",
+      "status": "IME adapter candidate",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/BilaKey_PC"
+    },
+    {
+      "repo": "Bilakey",
+      "layer": "application",
+      "field": "Bộ gõ",
+      "bridge": "input → CQN",
+      "status": "catalog candidate; README not audited",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/Bilakey"
+    },
+    {
+      "repo": "nhdl",
+      "layer": "compiler",
+      "field": "Mô tả phần cứng",
+      "bridge": "BilaScript subset → VHDL-2008",
+      "status": "GHDL reference; hardware unverified",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/nhdl"
+    },
+    {
+      "repo": "Biotrit",
+      "layer": "signal",
+      "field": "Tín hiệu sinh học",
+      "bridge": "DSP → trit → linguistic candidates",
+      "status": "research preview",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/Biotrit"
+    },
+    {
+      "repo": "B27-PQC-128",
+      "layer": "trust",
+      "field": "Mật mã hậu lượng tử",
+      "bridge": "exact bytes → signed transcript",
+      "status": "experimental; no independent audit",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/B27-PQC-128"
+    },
+    {
+      "repo": "CVNSS4.0-CIR",
+      "layer": "compiler",
+      "field": "Biểu diễn trung gian",
+      "bridge": "UTF-8 / trit → typed IR",
+      "status": "research reference",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/CVNSS4.0-CIR"
+    },
+    {
+      "repo": "CIRhub",
+      "layer": "compiler",
+      "field": "Hạ tầng thực thi",
+      "bridge": "IR / provenance → verified trace",
+      "status": "research reference",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/CIRhub"
+    },
+    {
+      "repo": "com",
+      "layer": "data",
+      "field": "Lõi dữ liệu Cơm / Vcorn",
+      "bridge": "licensed data → lexicon / features",
+      "status": "existing pinned federation adapter; CI unconfirmed",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/com"
+    },
+    {
+      "repo": "Database",
+      "layer": "data",
+      "field": "Data foundation / speech GOLD",
+      "bridge": "provenance → dataset manifests",
+      "status": "research preview",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/Database"
+    },
+    {
+      "repo": "Bila-TTS",
+      "layer": "speech",
+      "field": "Tổng hợp tiếng nói",
+      "bridge": "phoneme / text → audio",
+      "status": "speech adapter candidate",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/Bila-TTS"
+    },
+    {
+      "repo": "vinkey",
+      "layer": "application",
+      "field": "Bộ gõ cá nhân hóa",
+      "bridge": "input + lexicon → candidates",
+      "status": "personalized overlay candidate",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/vinkey"
+    },
+    {
+      "repo": "homeai",
+      "layer": "edge",
+      "field": "AI gia dụng",
+      "bridge": "Vietnamese commands → local intent",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/homeai"
+    },
+    {
+      "repo": "vi.llm.asm",
+      "layer": "edge",
+      "field": "Bare-metal LLM",
+      "bridge": "token → assembly inference",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/vi.llm.asm"
+    },
+    {
+      "repo": "GPT_CVNSS4.0",
+      "layer": "model",
+      "field": "Teacher / LLM",
+      "bridge": "text → teacher responses",
+      "status": "catalog candidate; rights and quality gate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/GPT_CVNSS4.0"
+    },
+    {
+      "repo": "TinyLLM_Vietnamese",
+      "layer": "model",
+      "field": "TinyLLM",
+      "bridge": "corpus → small models",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/TinyLLM_Vietnamese"
+    },
+    {
+      "repo": "llmpdf",
+      "layer": "application",
+      "field": "Document AI",
+      "bridge": "document text → grounded answers",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/llmpdf"
+    },
+    {
+      "repo": "tritnet",
+      "layer": "foundation",
+      "field": "Ternary neural research",
+      "bridge": "trits → tensor computation",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/tritnet"
+    },
+    {
+      "repo": "ternary-eco",
+      "layer": "foundation",
+      "field": "Ternary ecosystem",
+      "bridge": "trit tooling → reusable primitives",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/ternary-eco"
+    },
+    {
+      "repo": "Bila-llvm",
+      "layer": "compiler",
+      "field": "Compiler backend",
+      "bridge": "typed IR → native code",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/Bila-llvm"
+    },
+    {
+      "repo": "chukhongdau",
+      "layer": "linguistic",
+      "field": "Khôi phục dấu",
+      "bridge": "undotted text → candidate CQN",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/chukhongdau"
+    },
+    {
+      "repo": "chuviettat",
+      "layer": "linguistic",
+      "field": "Từ điển viết tắt",
+      "bridge": "abbreviations → expansion candidates",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/chuviettat"
+    },
+    {
+      "repo": "speech2action",
+      "layer": "signal",
+      "field": "Speech / action",
+      "bridge": "speech intent → action representation",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/speech2action"
+    },
+    {
+      "repo": "ViOCR",
+      "layer": "application",
+      "field": "OCR",
+      "bridge": "document image → Unicode text",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/ViOCR"
+    },
+    {
+      "repo": "VieNeu-TTS-Lite-ESP32-S3",
+      "layer": "edge",
+      "field": "Embedded speech",
+      "bridge": "text/phonemes → audio",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/VieNeu-TTS-Lite-ESP32-S3"
+    },
+    {
+      "repo": "VAI",
+      "layer": "model",
+      "field": "Phương pháp huấn luyện",
+      "bridge": "research recipe → experiments",
+      "status": "pinned reference",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/VAI"
+    },
+    {
+      "repo": "underthesea",
+      "layer": "linguistic",
+      "field": "NLP baseline",
+      "bridge": "CQN → segmentation / annotations",
+      "status": "upstream reference; catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/underthesea"
+    },
+    {
+      "repo": "trit",
+      "layer": "foundation",
+      "field": "Tam phân",
+      "bridge": "trit primitives → adapters",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/trit"
+    },
+    {
+      "repo": "3trit",
+      "layer": "foundation",
+      "field": "Tam phân",
+      "bridge": "ternary representation → adapters",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/3trit"
+    },
+    {
+      "repo": "morsetrit",
+      "layer": "signal",
+      "field": "Truyền tín hiệu",
+      "bridge": "symbol → ternary channel",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/morsetrit"
+    },
+    {
+      "repo": "Rhythm",
+      "layer": "signal",
+      "field": "Tín hiệu / nhịp",
+      "bridge": "sequence → signal features",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/Rhythm"
+    },
+    {
+      "repo": "Semantic-to-Skill-Compiler-S2SC-",
+      "layer": "application",
+      "field": "Robotics / skill compiler",
+      "bridge": "intent → typed skill",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/Semantic-to-Skill-Compiler-S2SC-"
+    },
+    {
+      "repo": "freecode",
+      "layer": "application",
+      "field": "LLM gateway",
+      "bridge": "authorized model API → normalized responses",
+      "status": "catalog candidate",
+      "evidence": "repository listed; integration proposed",
+      "url": "https://github.com/xulytiengviet/freecode"
+    }
+  ]
+}
