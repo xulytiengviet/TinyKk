@@ -57,3 +57,13 @@ See [release gates](docs/RELEASE-GATES.md) and [ABI](specs/ABI.md). The new `tin
 ### ViNano companion
 
 [ViNano SDK](https://github.com/xulytiengviet/vinano) · [Shared linguistic contract adapter](https://github.com/xulytiengviet/vinano/blob/ce7481915e415d1b84f96b0758c3377cbe3d9992/docs/TINYKK.md). Frozen structured ABI 2 is vendored unchanged on the ViNano side. Exchange exact CQN text and feature IDs; token, model and native ABIs are distinct. No automatic checkpoint migration or claim of shared benchmark certification. See website snapshot and ViNano Actions for current status.
+
+## Unified CVNSS4.0 ecosystem — contract v1
+
+CVNSS4.0 là DNA ngôn ngữ; Base27 và Trit là nền tảng toán học; TinyKk là lõi trí tuệ cấu trúc; ViNano là nhà máy huấn luyện và chưng cất mô hình sinh; KiFa là cơ chế suy luận; Vcorplus là nền tảng dữ liệu; KokaKola là hướng phát triển compiler và native execution.
+
+**Vai trò của kho này:** Lõi trí tuệ cấu trúc / structured intelligence. Sở hữu feature ABI 2 đã đóng băng; huấn luyện ranker/embedding độc lập. Chạy `python scripts/verify_unified_ecosystem.py` để kiểm tra hợp đồng cục bộ.
+
+[Hợp đồng máy đọc v1.0.0 (immutable revision)](https://github.com/xulytiengviet/TinyKk/blob/322d3dea0b97df5a0da448cdecf4a9a5ebca7b6c/specs/unified-ecosystem.v1.json) · [Registry hiện hành](https://github.com/xulytiengviet/TinyKk/blob/main/specs/unified-ecosystem.v1.json) · [Verifier](https://github.com/xulytiengviet/TinyKk/blob/main/scripts/verify_unified_ecosystem.py).
+
+Trao đổi nguyên văn CQN/UTF-8 và feature IDs có fingerprint; token IDs, trọng số, model ABI, wire formats và native ABI vẫn độc lập. Các pin và giấy phép hiện hữu giữ nguyên. Hợp đồng kiến trúc không phải bằng chứng CI, huấn luyện, hiệu năng hay tương thích runtime hoàn chỉnh.
