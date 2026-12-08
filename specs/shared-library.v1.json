@@ -1,6 +1,6 @@
 {
   "schema": "cvnss.shared-library/1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "date": "2026-12-08",
   "principle": "Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI.",
   "contract": "specs/unified-ecosystem.v1.json",
@@ -459,6 +459,15 @@
       "status": "catalog candidate",
       "evidence": "repository listed; integration proposed",
       "url": "https://github.com/xulytiengviet/freecode"
+    },
+    {
+      "repo": "vicore",
+      "layer": "application",
+      "field": "SDK / dịch vụ liên thông",
+      "bridge": "CQN/CVN/CVSS → envelope, candidates, frozen feature ABI; registry discovery",
+      "status": "local SDK and pinned feature bridge; CI pending",
+      "evidence": "README inspected",
+      "url": "https://github.com/xulytiengviet/vicore"
     }
   ]
 }
