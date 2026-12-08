@@ -1,27 +1,54 @@
-"""Structured Vietnamese spelling features and exact lattice CRF.
-Features are orthographic, not a validated dialect-aware phoneme inventory.
-"""
-import hashlib,unicodedata
+"""Four-component CVNSS structured embedding and exact first-order lattice CRF."""
 import torch
 from torch import nn
-TONES={'\u0300':1,'\u0301':2,'\u0309':3,'\u0303':4,'\u0323':5}
-ONSETS=('ngh','ch','gh','gi','kh','ng','nh','ph','qu','th','tr','b','c','d','đ','g','h','k','l','m','n','p','r','s','t','v','x')
-def bucket(s,n):return int.from_bytes(hashlib.sha256(s.encode()).digest()[:4],'little')%n
-def features(word):
-    chars=unicodedata.normalize('NFD',word.lower());tone=next((TONES[c] for c in chars if c in TONES),0)
-    clean=unicodedata.normalize('NFC',''.join(c for c in chars if c not in TONES));on=next((x for x in ONSETS if clean.startswith(x)),'')
-    return [ONSETS.index(on)+1 if on else 0,bucket(clean[len(on):],1024),tone,bucket(word.lower(),4096)]
+from .linguistic import ABI,SIZES,features,analyze
+SEMANTIC_RANK=4
+RANKER_ABI={**ABI,'semantic_rank':SEMANTIC_RANK,'architecture':'four-component-v2-pair-interaction','embedding_dim':32}
 class StructuredEmbedding(nn.Module):
+    """Onset + untoned rime + tone + learned surface residual.
+
+    Semantic residual is not a preassigned meaning: it is learned from corpus.
+    Known rows have exact IDs; OOV uses order-sensitive UTF-8 pooling without hashing.
+    """
     def __init__(self,d=32):
-        super().__init__();self.tables=nn.ModuleList(nn.Embedding(n,d) for n in (len(ONSETS)+1,1024,6,4096))
+        super().__init__()
+        if not isinstance(d,int) or not 4<=d<=1024:raise ValueError('embedding dimension')
+        self.d=d
+        self.onset=nn.Embedding(SIZES[0],d,padding_idx=0)
+        self.rime=nn.Embedding(SIZES[1],d,padding_idx=0)
+        self.tone=nn.Embedding(SIZES[2],d,padding_idx=0)
+        self.surface=nn.Embedding(SIZES[3],SEMANTIC_RANK,padding_idx=0)
+        self.byte=nn.Embedding(256,SEMANTIC_RANK)
+        self.semantic_project=nn.Linear(SEMANTIC_RANK,d,bias=False)
+    def components(self,words):
+        if not words:
+            z=self.onset.weight.new_empty((0,self.d));return z,z,z,z
+        ids=torch.tensor([features(w) for w in words],device=self.onset.weight.device,dtype=torch.long)
+        s=self.surface(ids[:,3]);fallback=[]
+        for w,i in zip(words,ids[:,3].tolist()):
+            if i!=0:
+                fallback.append(s.new_zeros(SEMANTIC_RANK));continue
+            b=torch.tensor(list(w.encode('utf8')),device=s.device,dtype=torch.long)
+            if not b.numel():fallback.append(s.new_zeros(SEMANTIC_RANK));continue
+            z=self.byte(b);pos=torch.linspace(-1,1,b.numel(),device=s.device,dtype=s.dtype)
+            # Different position moments per channel; bounded pooling uses all bytes.
+            p=torch.stack((torch.ones_like(pos),pos,pos.square(),pos.pow(3)),dim=-1)
+            fallback.append((z*p).mean(0))
+        return self.onset(ids[:,0]),self.rime(ids[:,1]),self.tone(ids[:,2]),self.semantic_project(s+torch.stack(fallback))
     def forward(self,words):
-        ids=torch.tensor([features(w) for w in words],device=self.tables[0].weight.device)
-        return sum(t(ids[:,i]) for i,t in enumerate(self.tables))
+        a,b,c,d=self.components(words);return (a+b+c+d)*.5
 class Ranker(nn.Module):
     def __init__(self,d=32):
-        super().__init__();self.emb=StructuredEmbedding(d);self.head=nn.Linear(2*d,1)
+        super().__init__();self.emb=StructuredEmbedding(d)
+        # Old linear concatenation was additive in p and w, incapable of true pair interaction.
+        self.head=nn.Sequential(nn.Linear(4*d,d),nn.Tanh(),nn.Linear(d,1))
     def forward(self,edges):
-        p=self.emb([e['p'] for e in edges]);w=self.emb([e['w'] for e in edges]);return self.head(torch.cat([p,w],-1)).squeeze(-1)
+        if not edges:return self.emb.onset.weight.new_empty((0,))
+        words=list(dict.fromkeys([e[k] for e in edges for k in ('p','w')]))
+        index={w:i for i,w in enumerate(words)};z=self.emb(words)
+        p=z[[index[e['p']] for e in edges]];w=z[[index[e['w']] for e in edges]]
+        return self.head(torch.cat((p,w,p*w,(p-w).abs()),-1)).squeeze(-1)
+
 def partition(edges,scores):
     if not edges or len(edges)!=len(scores):raise ValueError('empty/mismatched graph')
     layer={'':scores.new_zeros(())};n=max(e['t'] for e in edges)+1

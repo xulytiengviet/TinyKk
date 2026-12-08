@@ -4,7 +4,7 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 from .model import TinyKk
-from .structured import Ranker,crf_loss,viterbi
+from .structured import Ranker,crf_loss,viterbi,RANKER_ABI
 from .distill import ByteTeacher,candidate_kd,path_rl
 def digest(p):
     h=hashlib.sha256()
@@ -50,7 +50,7 @@ def main():
     best=max(range(len(candidates)),key=lambda i:(dev[i]['hybrid_exact'],-candidates[i]));weight=candidates[best]
     after={'validation':dev[best],'test':evaluate('test',weight)}
     a.out.mkdir(parents=True,exist_ok=False)
-    torch.save({'state':ranker.state_dict(),'weight':weight,'base_sha256':digest(a.checkpoint)},a.out/'ranker.pt')
-    report={'schema':2,'source':'silver source recovery, internal byte teacher','train':len(train),'steps':a.steps,'stats':src['stats'],'before_dev':before,'validation_candidates':dict(zip(map(str,candidates),[x['hybrid_exact'] for x in dev])),'selected_weight':weight,'after':after}
+    torch.save({'state':ranker.state_dict(),'weight':weight,'base_sha256':digest(a.checkpoint),'structured_abi':RANKER_ABI},a.out/'ranker.pt')
+    report={'schema':3,'structured_abi':RANKER_ABI,'ranker_parameters':sum(p.numel() for p in ranker.parameters()),'source':'silver source recovery, internal byte teacher','train':len(train),'steps':a.steps,'stats':src['stats'],'before_dev':before,'validation_candidates':dict(zip(map(str,candidates),[x['hybrid_exact'] for x in dev])),'selected_weight':weight,'after':after}
     (a.out/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
 if __name__=='__main__':main()

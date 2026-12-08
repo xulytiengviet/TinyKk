@@ -1,0 +1,98 @@
+"""CVNSS4.0 orthographic feature ABI 1, derived from the frozen Audit-Safe oracle.
+
+No hash buckets; no inference of tone/P from final encoded characters.
+The inventory is the formal spelling domain of the converter, not a lexicon of
+attested Vietnamese words. CQN only; CVSS ambiguity belongs to the candidate graph.
+"""
+from dataclasses import dataclass
+from functools import lru_cache
+import hashlib,json,unicodedata
+from pathlib import Path
+
+RULE_PATH=Path(__file__).with_name('cvnss_rules.v1.json')
+_RAW=RULE_PATH.read_bytes()
+RULES=json.loads(_RAW)
+if RULES['schema']!='tinykk.cvnss-rules/1' or RULES['converter_sha256']!='8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708':
+    raise RuntimeError('CVNSS rules ABI')
+if [len(RULES[k]) for k in ('BASE_ROWS','PATCH_54','PATCH_56','CANONICAL_PREFERRED','CRITICAL_COLLISIONS')]!=[758,282,54,56,5]:
+    # Explicit counts checked below against total; patch groups have their own lengths.
+    if len(RULES['BASE_ROWS'])!=758 or len(RULES['PATCH_54'])+len(RULES['PATCH_56'])!=336 or len(RULES['CANONICAL_PREFERRED'])!=56 or len(RULES['CRITICAL_COLLISIONS'])!=5:raise RuntimeError('CVNSS rule counts')
+INITIAL=dict(RULES['INITIAL_PAIRS'])
+PREFIXES=tuple(sorted(INITIAL,key=lambda x:-len(x))) # stable: source order on ties
+BASE_VOWEL={c:g[0] for g in RULES['BASE_VOWEL_GROUPS'] for c in g}
+TONES={'\u0300':3,'\u0309':4,'\u0303':5,'\u0301':6,'\u0323':7}
+TONE_LABELS=('<UNK>','<BOS>','ngang','huyền','hỏi','ngã','sắc','nặng')
+# IDs 0 unknown, 1 BOS; zero onset is a separate ordinary value.
+def strip_tone(s):
+    return unicodedata.normalize('NFC',''.join(c for c in unicodedata.normalize('NFD',s) if c not in TONES))
+def tone(s):
+    t=[TONES[c] for c in unicodedata.normalize('NFD',s) if c in TONES]
+    return 2 if not t else t[0] if len(t)==1 else 0
+FORWARD={}
+def insert(v,cvn,cvss,source):
+    if v in FORWARD and FORWARD[v][:2]!=(cvn,cvss):raise RuntimeError('conflicting rules')
+    FORWARD.setdefault(v,(cvn,cvss,source))
+for v,cvn,cvss in RULES['BASE_ROWS']:insert(v,cvn,cvss,'base')
+for v,c in RULES['LEGACY_FORWARD_ALIASES']:insert(v,c,c,'legacy-alias')
+for name in ('PATCH_54','PATCH_56'):
+    for v,c in RULES[name]:insert(v,c,c,name.lower())
+def _base(s):return BASE_VOWEL.get(s[0],s[0]) if s else ''
+def _parts(w):
+    # Port of the pinned converter splitCqnWord + normalizeCqnParts.
+    on=next((p for p in PREFIXES if w.startswith(p)),'');v=w[len(on):]
+    if on=='gi' and v!='a' and 'i'+v in FORWARD:v='i'+v
+    if on=='qu' and _base(v)=='y':v='u'+v
+    if on=='g' and _base(v)=='i':on='gi'
+    if on=='g' and _base(v) in ('e','ê',''):on='gh'
+    if on=='c' and _base(v) in ('i','ê','e',''):on='k'
+    if on=='ng' and _base(v) in ('i','ê','e',''):on='ngh'
+    return on,v
+# Sorted frozen inventories: canonical code onset, untoned CQN rime, surface identity.
+ONSETS=('<UNK>','<BOS>','',*sorted(set(INITIAL.values())))
+RIMES=('<UNK>','<BOS>',*sorted({strip_tone(v) for v in FORWARD}))
+OI={v:i for i,v in enumerate(ONSETS)}
+RI={v:i for i,v in enumerate(RIMES)}
+def _known(w):
+    on,v=_parts(w)
+    return v in FORWARD and tone(v)!=0
+_SURFACES=set()
+for p in ('',*PREFIXES):
+    for v in FORWARD:
+        w=p+v
+        if _known(w):_SURFACES.add(w)
+SURFACES=('<UNK>','<BOS>',*sorted(_SURFACES))
+SI={v:i for i,v in enumerate(SURFACES[2:],2)}
+SIZES=(len(ONSETS),len(RIMES),len(TONE_LABELS),len(SURFACES))
+# Digest binds semantic row order, tone IDs, rule bytes and algorithm version.
+ABI={'schema':'tinykk.structured/2','rules_sha256':hashlib.sha256(_RAW).hexdigest(),
+     'converter_sha256':RULES['converter_sha256'],'sizes':list(SIZES),
+     'inventory_sha256':hashlib.sha256(json.dumps([ONSETS,RIMES,TONE_LABELS,SURFACES],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()}
+@dataclass(frozen=True)
+class Analysis:
+    ids:tuple
+    status:str
+    onset:str=''
+    rime:str=''
+    tone:str=''
+    cvn:str=''
+    cvss:str=''
+    provenance:str=''
+@lru_cache(maxsize=8192)
+def _analyze(w):
+    if w=='':return Analysis((1,1,1,1),'bos')
+    n=unicodedata.normalize('NFC',w).lower()
+    if n not in SI:return Analysis((0,0,0,0),'literal')
+    on,v=_parts(n);code=INITIAL.get(on,on);r=strip_tone(v);t=tone(v)
+    cvn,cvss,src=FORWARD[v]
+    return Analysis((OI[code],RI[r],t,SI[n]),'known',code,r,TONE_LABELS[t],code+cvn,code+cvss,src)
+def analyze(word):
+    if not isinstance(word,str) or len(word)>8192:raise ValueError('surface budget/type')
+    word.encode('utf8','strict')
+    # Long literals bypass the cache to bound retained data.
+    return _analyze(word) if len(word)<=64 else Analysis((0,0,0,0),'literal')
+def features(word):return list(analyze(word).ids)
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['--inventory']:
+        print(json.dumps([[w,_analyze(w).cvn,_analyze(w).cvss] for w in SURFACES[2:]],ensure_ascii=True))
+    else:print(json.dumps(ABI,ensure_ascii=True))

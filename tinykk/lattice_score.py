@@ -3,15 +3,22 @@ import argparse,json,sys
 from pathlib import Path
 import torch
 from .model import TinyKk
-from .structured import Ranker
+from .structured import Ranker,RANKER_ABI
 from .lattice_train import neural,digest
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--ranker',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--ranker',type=Path,required=True);p.add_argument('--legacy-ranker',action='store_true');a=p.parse_args()
     for f in (a.checkpoint,a.ranker):
         if not f.is_file() or f.stat().st_size>2_000_000_000:raise ValueError('local checkpoint limit')
     torch.set_num_threads(2);cp=torch.load(a.checkpoint,map_location='cpu',weights_only=True);fp=cp['fingerprint']
     m=TinyKk(fp['profile'],64);m.load_state_dict(cp['model'],strict=True);m.quantize(fp['qat'],fp['qat']);m.eval()
-    ranker=Ranker();r=torch.load(a.ranker,map_location='cpu',weights_only=True)
+    r=torch.load(a.ranker,map_location='cpu',weights_only=True)
+    if a.legacy_ranker:
+        if 'structured_abi' in r:raise ValueError('not a legacy ranker')
+        from .structured_legacy import Ranker as LegacyRanker
+        ranker=LegacyRanker()
+    else:
+        if r.get('structured_abi')!=RANKER_ABI:raise ValueError('structured ABI mismatch; retrain ranker or explicitly use legacy mode')
+        ranker=Ranker()
     if r['base_sha256']!=digest(a.checkpoint) or not 0<=r['weight']<=1:raise ValueError('ranker/base ABI')
     ranker.load_state_dict(r['state']);ranker.eval();weight=r['weight']
     es=json.load(sys.stdin)
