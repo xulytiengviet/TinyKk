@@ -10,3 +10,5 @@ Run `python -m unittest discover -s tests -p test_structured.py -v` and the orac
 
 ## Frozen inventory and deployment contract
 26 onset rows (including UNK, BOS, zero onset), 174 rime rows (including UNK/BOS), 8 tone rows (six actual tones and two special rows), 23,363 surface rows (23,361 formal surfaces plus two special rows). The runtime checks both exact rule SHA-256 and ordered inventory SHA-256; drift fails closed. ASCII all-uppercase acronyms and mixed-case tokens use literal OOV features; titlecase and marked uppercase Vietnamese share lowercase linguistic features. Raw text remains outside embedding. Feature ABI does not imply exact waveform phonology. The trainable ranker has 105,421 parameters at d=32, additional to the LM backbone. Do not compare a legacy and new ranker checkpoint by shape alone.
+
+The checkpoint fingerprint also explicitly binds the surface-case policy. Git attributes force LF for the normative JSON so Windows autocrlf cannot change its digest.

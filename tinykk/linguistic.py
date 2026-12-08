@@ -67,6 +67,7 @@ SIZES=(len(ONSETS),len(RIMES),len(TONE_LABELS),len(SURFACES))
 # Digest binds semantic row order, tone IDs, rule bytes and algorithm version.
 ABI={'schema':'tinykk.structured/2','rules_sha256':hashlib.sha256(_RAW).hexdigest(),
      'converter_sha256':RULES['converter_sha256'],'sizes':list(SIZES),
+     'surface_policy':'nfc-lower-title-marked-upper-ascii-acronyms-literal-v1',
      'inventory_sha256':hashlib.sha256(json.dumps([ONSETS,RIMES,TONE_LABELS,SURFACES],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()}
 if SIZES!=(26,174,8,23363) or ABI['inventory_sha256']!='47c981762523f5e443b51de98552bfe99b23d25bd04a7f570b3bb432a6566fa8':
     raise RuntimeError('frozen inventory drift; new ABI required')
