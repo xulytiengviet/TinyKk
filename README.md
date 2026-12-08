@@ -45,3 +45,7 @@ See [release gates](docs/RELEASE-GATES.md) and [ABI](specs/ABI.md). The new `tin
 ### Frozen CVNSS Structured Embedding ABI 2
 
 [Normative contract and compatibility](docs/STRUCTURED-ABI.md). Four components, source-locked inventories, no hash buckets, exact semantic row identities in the formal domain, explicit literal fallback and pairwise scoring. Retrain the ranker for ABI 2; retain LM weights. Legacy ranker inference is explicit only.
+
+### Immutable linguistic core
+
+[Core Constitution](docs/CORE-CONSTITUTION.md) · [Companion library registry](specs/ecosystem.json). `python -m tinykk.core_contract --verify` verifies the frozen full feature mapping without Torch. Trainable weights and optional adapters evolve independently.

@@ -4,7 +4,8 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 from .model import TinyKk
-from .structured import Ranker,crf_loss,viterbi,RANKER_ABI
+from .structured import Ranker,crf_loss,viterbi,ranker_abi
+from .core_contract import core_manifest,verify_core
 from .distill import ByteTeacher,candidate_kd,path_rl
 def digest(p):
     h=hashlib.sha256()
@@ -23,6 +24,7 @@ def neural(m,edges):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--silver',type=Path,required=True);p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--steps',type=int,default=100);p.add_argument('--seed',type=int,default=27);a=p.parse_args()
     if not 1<=a.steps<=100000:raise ValueError('steps')
+    verify_core()
     torch.set_num_threads(2);torch.manual_seed(a.seed);rng=random.Random(a.seed)
     cp=torch.load(a.checkpoint,map_location='cpu',weights_only=True);fp=cp['fingerprint'];m=TinyKk(fp['profile'],64);m.load_state_dict(cp['model'],strict=True);m.quantize(fp['qat'],fp['qat']);m.eval()
     src=json.loads(a.silver.read_text());data=src['data']
@@ -50,7 +52,7 @@ def main():
     best=max(range(len(candidates)),key=lambda i:(dev[i]['hybrid_exact'],-candidates[i]));weight=candidates[best]
     after={'validation':dev[best],'test':evaluate('test',weight)}
     a.out.mkdir(parents=True,exist_ok=False)
-    torch.save({'state':ranker.state_dict(),'weight':weight,'base_sha256':digest(a.checkpoint),'structured_abi':RANKER_ABI},a.out/'ranker.pt')
-    report={'schema':3,'structured_abi':RANKER_ABI,'ranker_parameters':sum(p.numel() for p in ranker.parameters()),'source':'silver source recovery, internal byte teacher','train':len(train),'steps':a.steps,'stats':src['stats'],'before_dev':before,'validation_candidates':dict(zip(map(str,candidates),[x['hybrid_exact'] for x in dev])),'selected_weight':weight,'after':after}
+    torch.save({'state':ranker.state_dict(),'weight':weight,'base_sha256':digest(a.checkpoint),'structured_abi':ranker_abi(),'core_contract':core_manifest()},a.out/'ranker.pt')
+    report={'schema':3,'structured_abi':ranker_abi(),'core_contract':core_manifest(),'ranker_parameters':sum(p.numel() for p in ranker.parameters()),'source':'silver source recovery, internal byte teacher','train':len(train),'steps':a.steps,'stats':src['stats'],'before_dev':before,'validation_candidates':dict(zip(map(str,candidates),[x['hybrid_exact'] for x in dev])),'selected_weight':weight,'after':after}
     (a.out/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
 if __name__=='__main__':main()

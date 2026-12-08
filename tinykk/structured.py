@@ -1,9 +1,11 @@
 """Four-component CVNSS structured embedding and exact first-order lattice CRF."""
 import torch
 from torch import nn
-from .linguistic import ABI,SIZES,features,analyze
+from .linguistic import SIZES,features,analyze,feature_abi
 SEMANTIC_RANK=4
-RANKER_ABI={**ABI,'semantic_rank':SEMANTIC_RANK,'architecture':'four-component-v2-pair-interaction','embedding_dim':32}
+def ranker_abi(d=32):
+    return {**feature_abi(),'semantic_rank':SEMANTIC_RANK,'architecture':'four-component-v2-pair-interaction','embedding_dim':d}
+RANKER_ABI=ranker_abi() # compatibility snapshot only
 class StructuredEmbedding(nn.Module):
     """Onset + untoned rime + tone + learned surface residual.
 

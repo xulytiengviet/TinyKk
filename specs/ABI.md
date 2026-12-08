@@ -5,3 +5,6 @@ T5 native ABI row-major, 5 trits per byte, digit=trit+1, little-endian powers 1,
 Model ABI 1: new profiles, not compatible with legacy Student checkpoints despite shared token ABI. Float master weights, optional ternary STE and INT8 activation fake quantization. Local trusted checkpoint only; no arbitrary untrusted pickle. Python SDK and scalar C reference; KK native compiler/FFI, SIMD, formal refinement, full quality eval pending. No release gate bypass.
 
 Structured ranker ABI 2: [normative feature contract](../docs/STRUCTURED-ABI.md). Separate from Token/Model ABI 1. No hash buckets, frozen CVNSS rule source and ordered inventories, explicit legacy ranker compatibility.
+
+## Immutable linguistic core contract 1
+`python -m tinykk.core_contract --verify` checks the complete 23,361-row feature mapping digest in addition to the existing rule and ordered inventory hashes. The contract is Torch-free, includes explicit field order and scope, and can be exported as JSON for external libraries. New ranker checkpoints embed the core manifest; existing ABI-2 checkpoints remain accepted if their exact previous fingerprint matches. Model/Token/T5 ABI are separately versioned; the new guard does not certify their entire implementations.

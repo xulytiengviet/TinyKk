@@ -1,0 +1,86 @@
+{
+  "schema": "tinykk.ecosystem/1",
+  "policy": "registry only; optional libraries are not automatically loaded; pins and conformance required before integration",
+  "libraries": [
+    {
+      "repo": "B27",
+      "role": "codec and balanced ternary representation",
+      "status": "pinned"
+    },
+    {
+      "repo": "TriNet",
+      "role": "spans and candidate graph",
+      "status": "pinned"
+    },
+    {
+      "repo": "kifa",
+      "role": "exact finite lattice search and probabilistic inference",
+      "status": "pinned"
+    },
+    {
+      "repo": "Vcorplus",
+      "role": "corpus and provenance",
+      "status": "pinned"
+    },
+    {
+      "repo": "Student",
+      "role": "legacy token codec and research baseline",
+      "status": "pinned"
+    },
+    {
+      "repo": "Tokenizer",
+      "role": "alternative syllable tokenizer; separate ABI",
+      "status": "pinned-reference"
+    },
+    {
+      "repo": "VAI",
+      "role": "training methodology reference",
+      "status": "pinned-reference"
+    },
+    {
+      "repo": "kokakola",
+      "role": "typed compiler and native FFI",
+      "status": "pinned-host-reference"
+    },
+    {
+      "repo": "trit-engine",
+      "role": "investigate reusable kernels; no TinyKk compatibility assumed",
+      "status": "pinned-reference"
+    },
+    {
+      "repo": "B27-G2P",
+      "role": "candidate phonetics",
+      "status": "proposed"
+    },
+    {
+      "repo": "bila-g2p",
+      "role": "phoneme adapter and dialect-aware evaluation",
+      "status": "proposed"
+    },
+    {
+      "repo": "CIRhub",
+      "role": "portable IR and verifier",
+      "status": "proposed"
+    },
+    {
+      "repo": "vinkey",
+      "role": "personal lexical overlay",
+      "status": "proposed"
+    },
+    {
+      "repo": "Bila-TTS",
+      "role": "speech application",
+      "status": "proposed"
+    },
+    {
+      "repo": "Biotrit",
+      "role": "sensor and sequence application",
+      "status": "proposed"
+    },
+    {
+      "repo": "vLLM-ESP32-S3",
+      "role": "target-specific Nano inference research",
+      "status": "proposed"
+    }
+  ]
+}

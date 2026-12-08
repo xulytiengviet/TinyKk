@@ -3,7 +3,8 @@ import argparse,json,sys
 from pathlib import Path
 import torch
 from .model import TinyKk
-from .structured import Ranker,RANKER_ABI
+from .structured import Ranker,ranker_abi
+from .core_contract import verify_core,check_checkpoint_contract
 from .lattice_train import neural,digest
 def main():
     p=argparse.ArgumentParser();p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--ranker',type=Path,required=True);p.add_argument('--legacy-ranker',action='store_true');a=p.parse_args()
@@ -17,7 +18,9 @@ def main():
         from .structured_legacy import Ranker as LegacyRanker
         ranker=LegacyRanker()
     else:
-        if r.get('structured_abi')!=RANKER_ABI:raise ValueError('structured ABI mismatch; retrain ranker or explicitly use legacy mode')
+        verify_core()
+        check_checkpoint_contract(r)
+        if r.get('structured_abi')!=ranker_abi():raise ValueError('structured ABI mismatch; retrain ranker or explicitly use legacy mode')
         ranker=Ranker()
     if r['base_sha256']!=digest(a.checkpoint) or not 0<=r['weight']<=1:raise ValueError('ranker/base ABI')
     ranker.load_state_dict(r['state']);ranker.eval();weight=r['weight']
