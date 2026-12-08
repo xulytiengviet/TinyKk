@@ -88,6 +88,13 @@
       "status": "adapter-pinned-ci-passed",
       "revision": "ce7481915e415d1b84f96b0758c3377cbe3d9992",
       "contract": "https://github.com/xulytiengviet/vinano/blob/ce7481915e415d1b84f96b0758c3377cbe3d9992/docs/TINYKK.md"
+    },
+    {
+      "repo": "com",
+      "role": "Vcorn/CVNSS4.0 data and frozen feature distribution authority",
+      "status": "adapter-pinned-ci-unconfirmed",
+      "revision": "0455422f8b331c3b203b54f96853a9e6b2dbbec6",
+      "contract": "https://github.com/xulytiengviet/com/blob/0455422f8b331c3b203b54f96853a9e6b2dbbec6/docs/FEDERATION.md"
     }
   ]
 }
