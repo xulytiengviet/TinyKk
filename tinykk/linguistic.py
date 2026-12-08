@@ -11,12 +11,13 @@ from pathlib import Path
 
 RULE_PATH=Path(__file__).with_name('cvnss_rules.v1.json')
 _RAW=RULE_PATH.read_bytes()
+if hashlib.sha256(_RAW).hexdigest()!='4508676a7ff5ec2334f626173c5e53e1b6b44e3d5885569b6e566cd5ce75c60b':
+    raise RuntimeError('frozen CVNSS rule digest mismatch; new ABI required')
 RULES=json.loads(_RAW)
 if RULES['schema']!='tinykk.cvnss-rules/1' or RULES['converter_sha256']!='8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708':
     raise RuntimeError('CVNSS rules ABI')
-if [len(RULES[k]) for k in ('BASE_ROWS','PATCH_54','PATCH_56','CANONICAL_PREFERRED','CRITICAL_COLLISIONS')]!=[758,282,54,56,5]:
-    # Explicit counts checked below against total; patch groups have their own lengths.
-    if len(RULES['BASE_ROWS'])!=758 or len(RULES['PATCH_54'])+len(RULES['PATCH_56'])!=336 or len(RULES['CANONICAL_PREFERRED'])!=56 or len(RULES['CRITICAL_COLLISIONS'])!=5:raise RuntimeError('CVNSS rule counts')
+if [len(RULES[k]) for k in ('BASE_ROWS','PATCH_54','PATCH_56','INITIAL_PAIRS','BASE_VOWEL_GROUPS','LEGACY_FORWARD_ALIASES','CANONICAL_PREFERRED','CRITICAL_COLLISIONS')]!=[758,324,12,26,12,1,56,5]:
+    raise RuntimeError('CVNSS rule counts')
 INITIAL=dict(RULES['INITIAL_PAIRS'])
 PREFIXES=tuple(sorted(INITIAL,key=lambda x:-len(x))) # stable: source order on ties
 BASE_VOWEL={c:g[0] for g in RULES['BASE_VOWEL_GROUPS'] for c in g}
@@ -67,6 +68,8 @@ SIZES=(len(ONSETS),len(RIMES),len(TONE_LABELS),len(SURFACES))
 ABI={'schema':'tinykk.structured/2','rules_sha256':hashlib.sha256(_RAW).hexdigest(),
      'converter_sha256':RULES['converter_sha256'],'sizes':list(SIZES),
      'inventory_sha256':hashlib.sha256(json.dumps([ONSETS,RIMES,TONE_LABELS,SURFACES],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()}
+if SIZES!=(26,174,8,23363) or ABI['inventory_sha256']!='47c981762523f5e443b51de98552bfe99b23d25bd04a7f570b3bb432a6566fa8':
+    raise RuntimeError('frozen inventory drift; new ABI required')
 @dataclass(frozen=True)
 class Analysis:
     ids:tuple
@@ -80,7 +83,11 @@ class Analysis:
 @lru_cache(maxsize=8192)
 def _analyze(w):
     if w=='':return Analysis((1,1,1,1),'bos')
-    n=unicodedata.normalize('NFC',w).lower()
+    surface=unicodedata.normalize('NFC',w)
+    n=surface.lower()
+    # Preserve ASCII acronyms and mixed-case literals as non-linguistic features.
+    if (len(surface)>1 and surface.isascii() and surface.isupper()) or surface not in (n,n[:1].upper()+n[1:],n.upper()):
+        return Analysis((0,0,0,0),'literal')
     if n not in SI:return Analysis((0,0,0,0),'literal')
     on,v=_parts(n);code=INITIAL.get(on,on);r=strip_tone(v);t=tone(v)
     cvn,cvss,src=FORWARD[v]

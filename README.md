@@ -41,3 +41,7 @@ Respect each upstream license and dataset rights. No model weights, converter, V
 ## v1.0 release candidate engineering track
 
 See [release gates](docs/RELEASE-GATES.md) and [ABI](specs/ABI.md). The new `tinykk` Python package is a separate experimental family (Nano–Edge50); original v0.2 training remains available. No production certification or full-training claim.
+
+### Frozen CVNSS Structured Embedding ABI 2
+
+[Normative contract and compatibility](docs/STRUCTURED-ABI.md). Four components, source-locked inventories, no hash buckets, exact semantic row identities in the formal domain, explicit literal fallback and pairwise scoring. Retrain the ranker for ABI 2; retain LM weights. Legacy ranker inference is explicit only.

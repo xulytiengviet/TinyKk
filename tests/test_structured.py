@@ -22,8 +22,10 @@ class TestStructured(unittest.TestCase):
         self.assertEqual(analyze('yệnh').provenance,'legacy-alias')
     def test_unknown_and_bos(self):
         self.assertEqual(features(''),[1]*4)
-        for w in ('AI-27','https://example.org','🌱','xyz','\u0301'):
+        for w in ('AI','AI-27','OpenAI','https://example.org','🌱','xyz','\u0301'):
             self.assertEqual(features(w),[0]*4)
+        self.assertEqual(features('Hòa'),features('hòa'));self.assertEqual(features('TIẾNG'),features('tiếng'))
+        self.assertEqual(SIZES,(26,174,8,23363))
         self.assertNotEqual(features('a')[0],0);self.assertNotEqual(features('a')[0],1)
         with self.assertRaises(UnicodeEncodeError):features('\ud800')
     def test_embedding_gradient_and_transition(self):
