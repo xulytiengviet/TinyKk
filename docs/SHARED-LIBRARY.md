@@ -1,8 +1,8 @@
-# CVNSS4.0 — Shared Technology Library v1.0.0
+# CVNSS4.0 — Shared Technology Library v1.1.0
 
 > Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI.
 
-Danh mục 48 repository được chọn theo khả năng tái sử dụng. Không phải monorepo, package manager hoặc chứng nhận tương thích. 26 README được rà soát trong các lượt kiểm tra kiến trúc; các mục còn lại mới xác nhận tồn tại và đề xuất vai trò.
+Danh mục 49 repository được chọn theo khả năng tái sử dụng. Không phải monorepo, package manager hoặc chứng nhận tương thích. 27 README được rà soát trong các lượt kiểm tra kiến trúc; các mục còn lại mới xác nhận tồn tại và đề xuất vai trò.
 
 - [Registry JSON](../specs/shared-library.v1.json)
 - [Unified contract](../specs/unified-ecosystem.v1.json)
@@ -112,6 +112,8 @@ Danh mục 48 repository được chọn theo khả năng tái sử dụng. Khô
 | [Semantic-to-Skill-Compiler-S2SC-](https://github.com/xulytiengviet/Semantic-to-Skill-Compiler-S2SC-) | Robotics / skill compiler | intent → typed skill | catalog candidate |
 | [freecode](https://github.com/xulytiengviet/freecode) | LLM gateway | authorized model API → normalized responses | catalog candidate |
 
+| [vicore](https://github.com/xulytiengviet/vicore) | SDK / dịch vụ liên thông | CQN/CVN/CVSS → envelope, candidates, frozen feature ABI | SDK preview; CI pending |
+
 ## Quy tắc tái sử dụng
 
 1. Tìm trong registry trước khi viết lại. Chọn một chủ sở hữu cho mỗi contract.
@@ -123,4 +125,4 @@ Danh mục 48 repository được chọn theo khả năng tái sử dụng. Khô
 
 ## Kiểm tra
 
-`python scripts/verify_shared_library.py` — kiểm tra metadata và hợp đồng cục bộ; không chạy mã của 48 repository. Tệp converter người dùng không được đăng lại. Tùy chọn đối chiếu byte: `python scripts/verify_shared_library.py --converter /path/to/converter.js`.
+`python scripts/verify_shared_library.py` — kiểm tra metadata và hợp đồng cục bộ; không chạy mã của 49 repository. Tệp converter người dùng không được đăng lại. Tùy chọn đối chiếu byte: `python scripts/verify_shared_library.py --converter /path/to/converter.js`.
