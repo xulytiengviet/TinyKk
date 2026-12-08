@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'vendor'/'Student'))
 from train import Student, T, V, export
 from infer import load_packed
+from lattice_rl import lattice_step
 
 def digest(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(p,obj): Path(p).write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -71,6 +72,7 @@ def main():
     p.add_argument('--data',default='runs/prepared/dataset.json');p.add_argument('--out',default='runs/tiny')
     p.add_argument('--steps',type=int,default=60);p.add_argument('--rl-steps',type=int,default=20);p.add_argument('--qat-steps',type=int,default=30)
     p.add_argument('--seed',type=int,default=27);p.add_argument('--batch',type=int,default=4);p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
+    p.add_argument('--lattice-train');p.add_argument('--lattice-steps',type=int,default=20)
     p.add_argument('--base-manifest');p.add_argument('--teacher-manifest');a=p.parse_args()
     if min(a.steps,a.rl_steps,a.qat_steps,a.batch)<=0:raise ValueError('positive steps and batch required')
     torch.manual_seed(a.seed);random.seed(a.seed);torch.set_num_threads(2);torch.use_deterministic_algorithms(True)
@@ -117,6 +119,11 @@ def main():
     opt=torch.optim.AdamW(m.parameters(),lr=5e-5)
     rewards=[rl_step(m,sample(choices),opt,device) for _ in range(a.rl_steps)]
     save('rlvr',mean_train_rollout_reward=sum(rewards)/len(rewards),policy='restricted A/B/C')
+    if a.lattice_train:
+        rows=json.loads(Path(a.lattice_train).read_text(encoding='utf-8'))
+        if not rows or a.lattice_steps<1:raise ValueError('nonempty lattice training data required')
+        lattice_rewards=[lattice_step(m,random.choice(rows),opt,device) for _ in range(a.lattice_steps)]
+        save('lattice-rlvr',mean_train_path_reward=sum(lattice_rewards)/len(lattice_rewards),examples=len(rows),group=8)
     if teacher is not None:
         rewards=[rl_step(m,sample(choices),opt,device,teacher) for _ in range(a.rl_steps)]
         save('opd',mean_train_rollout_reward=sum(rewards)/len(rewards),policy='same-ABI teacher, restricted A/B/C')

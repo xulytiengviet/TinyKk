@@ -17,3 +17,6 @@ node scripts/lattice_cli.mjs vendor/B27/cvnss.cjs runs/vnt-data/lexicon.json run
 node scripts/lattice_cli.mjs vendor/B27/cvnss.cjs runs/vnt-data/lexicon.json runs/vnt/qat.json eval runs/vnt-data/lattice-eval.json
 ```
 Create runs directory via vcor_sample; use fresh paths for each run. For quality validation add representative stratified sampling, source-disjoint tests, full candidate coverage and CER/WER, seed repeats, compare Unicode/Syllable baseline, calibrate score on development only, and evaluate held-out test once. The pipeline is a research pilot, not a trained general LLM.
+
+## Sequence RLVR
+Optional --lattice-train / --lattice-steps performs actual complete candidate-path sampling, eight rollouts, slot accuracy reward, group advantage and clipped path likelihood-ratio updates before optional OPD and QAT. The learned policy is restricted to candidate paths. Inference uses a separate fixed lexical prior; not the same objective as path RL. The evaluation report contains aggregate counts, exact match and search expansions only; no republished source excerpts. Coverage is measured on attempted short phrases; conditional exact-match uses unique selected ambiguous challenges, not all source text.

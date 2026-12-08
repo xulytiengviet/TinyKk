@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {openCore,buildLattice,edgesFor,decode,lexicalCost} from '../core/lattice.mjs';
@@ -22,7 +23,7 @@ function run(items,task){
   if(records.length>20000)throw Error('batch edge budget');
   let neural=[];
   if(records.length){
-    const child=spawnSync(process.env.PYTHON||'python',[new URL('./neural_edges.py',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1'),'--manifest',manifest],{input:JSON.stringify(records),encoding:'utf8',maxBuffer:16*1024*1024,timeout:180000});
+    const child=spawnSync(process.env.PYTHON||'python',[fileURLToPath(new URL('./neural_edges.py',import.meta.url)),'--manifest',manifest],{input:JSON.stringify(records),encoding:'utf8',maxBuffer:16*1024*1024,timeout:180000});
     if(child.status!==0)throw Error(child.error?.message||child.stderr||'neural scorer failed');
     neural=JSON.parse(child.stdout);
   }
@@ -37,10 +38,10 @@ function run(items,task){
 }
 if(mode==='eval'){
   const data=JSON.parse(fs.readFileSync(input,'utf8'));
-  const output={};
+  const output={coverage:data.coverage};
   for(const split of ['dev','test']){
     const rows=data[split].slice(0,24),r=run(rows,'cvss');
-    output[split]={n:r.length,exact:Object.fromEntries(['canonical','lexical','neural','hybrid'].map(k=>[k,r.length?r.filter(x=>x[k]===x.target).length/r.length:null])),examples:r};
+    output[split]={n:r.length,exact:Object.fromEntries(['canonical','lexical','neural','hybrid'].map(k=>[k,r.length?r.filter(x=>x[k]===x.target).length/r.length:null])),search_expanded:Object.fromEntries(['viterbi','dijkstra','astar'].map(k=>[k,r.reduce((s,x)=>s+x.expanded[k],0)]))};
   }
   console.log(JSON.stringify(output,null,2));
 }else console.log(JSON.stringify(run([{input}],mode)[0],null,2));
