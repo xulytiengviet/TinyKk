@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'specs/unified-ecosystem.v1.json'
+      - 'specs/shared-library.v1.json'
+      - 'scripts/verify_shared_library.py'
       - 'scripts/verify_unified_ecosystem.py'
       - 'tinykk/linguistic.py'
       - 'tinykk/core_contract.py'
@@ -11,6 +13,8 @@ on:
   pull_request:
     paths:
       - 'specs/unified-ecosystem.v1.json'
+      - 'specs/shared-library.v1.json'
+      - 'scripts/verify_shared_library.py'
       - 'scripts/verify_unified_ecosystem.py'
       - 'tinykk/linguistic.py'
       - 'tinykk/core_contract.py'
@@ -34,4 +38,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/verify_unified_ecosystem.py
+      - run: python scripts/verify_shared_library.py
