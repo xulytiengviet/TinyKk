@@ -15,4 +15,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check site/app.js
-      - run: node --test site/site.test.mjs
+      - run: node --check site/demo.mjs
+      - run: node --test site/site.test.mjs site/demo.test.mjs

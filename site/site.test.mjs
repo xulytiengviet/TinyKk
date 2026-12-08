@@ -5,12 +5,12 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 test('navigation and required sections',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(new Set(ids).size,ids.length);
- for(const name of ['intro','architecture','evaluation','usage','tradeoffs','ecosystem','license','terminal-form','output'])assert(ids.includes(name),name);
+ for(const name of ['intro','architecture','evaluation','applications','demo','demo-form','demo-input','demo-result','demo-lattice','usage','tradeoffs','ecosystem','license','terminal-form','output'])assert(ids.includes(name),name);
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert(ids.includes(id),id);
  for(const [,id] of html.matchAll(/data-copy="([^"]+)"/g))assert(ids.includes(id),id);
 });
 test('local assets and license',()=>{
- for(const p of ['style.css','app.js','icon.svg'])assert(existsSync(new URL(p,import.meta.url)));
+ for(const p of ['style.css','app.js','icon.svg','demo.mjs','demo-core.mjs','kifa-search.mjs','KIFA-LICENSE.txt'])assert(existsSync(new URL(p,import.meta.url)));
  assert(readFileSync(new URL('../LICENSE',import.meta.url),'utf8').includes('Copyright (c) 2026 Long Ngo'));
  assert(html.includes('v1.0.0-rc1')&&html.includes('PENDING')&&html.includes('48002463551'));
  assert(!/<script[^>]*src="https?:/i.test(html));
