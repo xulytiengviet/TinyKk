@@ -1,5 +1,6 @@
-import unittest
+import unittest,importlib.util
 from tinykk.com_bridge import verify,encode
+@unittest.skipUnless(importlib.util.find_spec("com") is not None,"optional pinned Cơm SDK not installed")
 class ComBridge(unittest.TestCase):
     def test_shared(self):
         c=verify();self.assertEqual(c["formal_surface_count"],23361)

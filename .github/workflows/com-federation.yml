@@ -15,6 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -c "from com.interop import verify_core; verify_core()"
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.federation/com
       - run: python -m unittest discover -s tests -p test_com_bridge.py -v
         env:
           PYTHONPATH: ${{ github.workspace }}/.federation/com
