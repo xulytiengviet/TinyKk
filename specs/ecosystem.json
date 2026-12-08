@@ -95,6 +95,13 @@
       "status": "adapter-pinned-ci-unconfirmed",
       "revision": "0455422f8b331c3b203b54f96853a9e6b2dbbec6",
       "contract": "https://github.com/xulytiengviet/com/blob/0455422f8b331c3b203b54f96853a9e6b2dbbec6/docs/FEDERATION.md"
+    },
+    {
+      "repo": "vicore",
+      "role": "L4 integration SDK; pinned converter and TinyKk feature ABI bridge; no new linguistic core",
+      "status": "adapter-pinned-ci-unconfirmed",
+      "revision": "aa3b9067bc9eb26f16133b08855e6b0bde5995b5",
+      "contract": "https://github.com/xulytiengviet/vicore/blob/aa3b9067bc9eb26f16133b08855e6b0bde5995b5/specs/integration.v1.json"
     }
   ],
   "shared_library": {
