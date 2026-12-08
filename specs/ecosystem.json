@@ -81,6 +81,13 @@
       "repo": "vLLM-ESP32-S3",
       "role": "target-specific Nano inference research",
       "status": "proposed"
+    },
+    {
+      "repo": "vinano",
+      "role": "generative training, VNN1 deployment, native packed inference; shared frozen feature ABI via text/feature adapter",
+      "status": "adapter-pinned-ci-pending",
+      "revision": "ce7481915e415d1b84f96b0758c3377cbe3d9992",
+      "contract": "https://github.com/xulytiengviet/vinano/blob/ce7481915e415d1b84f96b0758c3377cbe3d9992/docs/TINYKK.md"
     }
   ]
 }

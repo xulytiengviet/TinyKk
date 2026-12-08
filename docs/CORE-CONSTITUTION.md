@@ -28,3 +28,6 @@ See ecosystem registry. Core must not import optional speech, UI, hardware, remo
 4. Check target memory/latency, security and license before optional integration.
 
 `python -m tinykk.core_contract --verify` prints the core contract; add `--rows` for the full portable mapping. Checkpoint fingerprints remain compatible with exact previous ABI 2, with supplemental contract mandatory on newly created rankers. No final production certification.
+
+### ViNano companion adapter
+ViNano v0.2.3 vendors the frozen linguistic core and exposes an explicit CQN/feature interchange. No dependency from TinyKk core back into ViNano. Existing ViNano hashed embedding and model ABI remain separate; a future structured neural architecture needs its own fingerprint and training. See registry and pinned external contract. Status of conformance tests must be checked separately.

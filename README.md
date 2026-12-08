@@ -53,3 +53,7 @@ See [release gates](docs/RELEASE-GATES.md) and [ABI](specs/ABI.md). The new `tin
 ### Immutable linguistic core
 
 [Core Constitution](docs/CORE-CONSTITUTION.md) · [Companion library registry](specs/ecosystem.json). `python -m tinykk.core_contract --verify` verifies the frozen full feature mapping without Torch. Trainable weights and optional adapters evolve independently.
+
+### ViNano companion
+
+[ViNano SDK](https://github.com/xulytiengviet/vinano) · [Shared linguistic contract adapter](https://github.com/xulytiengviet/vinano/blob/ce7481915e415d1b84f96b0758c3377cbe3d9992/docs/TINYKK.md). Frozen structured ABI 2 is vendored unchanged on the ViNano side. Exchange exact CQN text and feature IDs; token, model and native ABIs are distinct. No automatic checkpoint migration or claim of shared benchmark certification. See website snapshot and ViNano Actions for current status.
