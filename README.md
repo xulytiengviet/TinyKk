@@ -1,4 +1,4 @@
-# TinyKk — Vietnamese Small Language System (LLS) v0.1
+# TinyKk — Vietnamese Small Language System (LLS) v0.2
 
 Independent research framework inspired by Viettel AI & NVIDIA VAI-1.3 ([paper](https://arxiv.org/abs/2612.05507v1)), not affiliated with the authors. Goal: small high-quality Vietnamese language models via CVNSS4.0, Base27, ternary weights, KiFa and KokaKola.
 
@@ -33,3 +33,7 @@ Build pinned KokaKola according to vendor/kokakola/kk/README.md (Stack/GHC/Alex/
 - B0/B1 output names above are run labels; each run contains dense and QAT checkpoints, enabling four-way ablation. Initial model is random unless supplied base.
 
 Respect each upstream license and dataset rights. No model weights, converter, Vcorplus corpus or third-party data are redistributed by this initial integration.
+
+## v0.2: CVNSS4.0 Neural Lattice Core
+
+[Architecture, corpus pilot and commands](docs/VNT-CORE.md). KokaKola v0.2, Vcorplus verified sample, TriNet candidate graph, real Student neural edge scores and exact KiFa search. Scope: first-order lattice and bounded corpus pilot; no claim of full-context global optimality or general LLM quality.
