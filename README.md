@@ -1,4 +1,8 @@
-# TinyKk — Vietnamese Small Language System (LLS) v0.2
+# TinyKk — Vietnamese Native Ternary Intelligence (v1.0.0-rc1)
+
+**Long Ngo · MIT · Open Source** | [Project website source](index.html) | [License](LICENSE)
+
+Static Vietnamese terminal-style site: open `index.html` locally or configure GitHub Pages from `main` / root. See [website notes](site/README.md). Original TinyKk source is MIT; third-party libraries, frozen source-derived rule tables, datasets and checkpoints retain their applicable rights and terms.
 
 Independent research framework inspired by Viettel AI & NVIDIA VAI-1.3 ([paper](https://arxiv.org/abs/2612.05507v1)), not affiliated with the authors. Goal: small high-quality Vietnamese language models via CVNSS4.0, Base27, ternary weights, KiFa and KokaKola.
 

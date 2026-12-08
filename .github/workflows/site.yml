@@ -1,0 +1,18 @@
+name: TinyKk static site checks
+on:
+  push:
+    branches: [main]
+    paths: ['index.html','site/**','LICENSE','.nojekyll','.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check site/app.js
+      - run: node --test site/site.test.mjs
