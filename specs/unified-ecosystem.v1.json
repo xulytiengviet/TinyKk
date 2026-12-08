@@ -1,0 +1,122 @@
+{
+  "schema": "cvnss.ecosystem/1",
+  "version": "1.0.0",
+  "status": "architecture-contract-not-runtime-certification",
+  "owner": "xulytiengviet/TinyKk",
+  "roles": {
+    "CVNSS4.0": {
+      "role": "linguistic-dna",
+      "ref": "main"
+    },
+    "B27": {
+      "role": "base27-codec",
+      "ref": "main"
+    },
+    "trit-engine": {
+      "role": "ternary-compute",
+      "ref": "main"
+    },
+    "TinyKk": {
+      "role": "structured-intelligence",
+      "ref": "main"
+    },
+    "vinano": {
+      "role": "generative-model-factory",
+      "ref": "main"
+    },
+    "kifa": {
+      "role": "probabilistic-inference",
+      "ref": "main"
+    },
+    "Vcorplus": {
+      "role": "data-foundation",
+      "ref": "main"
+    },
+    "kokakola": {
+      "role": "compiler-native-execution",
+      "ref": "kk/v0.2"
+    }
+  },
+  "linguistic": {
+    "schema": "tinykk.structured/2",
+    "fields": [
+      "onset",
+      "rime",
+      "tone",
+      "surface"
+    ],
+    "sizes": [
+      26,
+      174,
+      8,
+      23363
+    ],
+    "formal_surface_count": 23361,
+    "reserved": {
+      "unk": 0,
+      "bos": 1
+    },
+    "zero_onset_id": 2,
+    "rules_sha256": "4508676a7ff5ec2334f626173c5e53e1b6b44e3d5885569b6e566cd5ce75c60b",
+    "inventory_sha256": "47c981762523f5e443b51de98552bfe99b23d25bd04a7f570b3bb432a6566fa8",
+    "mapping_sha256": "db5f17e4733d1bdd7ad8fe1adb061c6fb31090cd3a101487a392e5f6fde53503",
+    "converter_sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+    "surface_policy": "nfc-lower-title-marked-upper-ascii-acronyms-literal-v1"
+  },
+  "math": {
+    "trits": [
+      -1,
+      0,
+      1
+    ],
+    "digit_range": [
+      0,
+      26
+    ],
+    "digit_formula": "9*(t0+1)+3*(t1+1)+(t2+1)",
+    "crt108": {
+      "moduli": [
+        4,
+        27
+      ],
+      "inverse": "(81*a+28*b)%108"
+    },
+    "scope": "Abstract digit arithmetic only; not a language alphabet assignment or wire format."
+  },
+  "interchange": {
+    "text": "exact Unicode CQN; UTF-8 transport; no lossy normalization of source",
+    "offset_unit": "Unicode code points, half-open",
+    "features": "TinyKk ABI 2; bind full feature fingerprint; literal OOV and ambiguous candidates preserved",
+    "token_ids": "local only; crosswalk by text or features",
+    "weights": "local only; require explicit model and packing ABI; no implicit migration",
+    "scores": "declare log-score or cost, context state and tie policy; no global-optimality claims beyond declared lattice"
+  },
+  "corpus": {
+    "dataset": "Vcorplus-20M",
+    "version": "1.0.0",
+    "manifest_sha256": "50a66f01521b5384aae5275b1fb32f87d9b7ea3fd5278d2df4f0a38a2d9a0bf5",
+    "revision": "12755876b4e60dd2d1e502696ea312471c023020",
+    "words": {
+      "train": 19196879,
+      "validation": 399152,
+      "test": 403969
+    },
+    "policy": "Train-only tokenizer fit; document-disjoint splits; verify shard hashes and provenance; retain source licenses."
+  },
+  "integration": {
+    "tinykk_vinano": {
+      "status": "existing-feature-adapter",
+      "tinykk_revision": "64ebf8232de76f4a71bdf519ad256ccec90ea700",
+      "vinano_revision": "ce7481915e415d1b84f96b0758c3377cbe3d9992"
+    },
+    "native_kk": "reference-only; compiler and FFI parity require independent tests",
+    "trit_engine": "reference-only; no VNN1/T5 compatibility assumed",
+    "training": "full epoch and speed gates require actual reports"
+  },
+  "policy": {
+    "source_of_truth": "TinyKk frozen feature implementation; CVNSS4.0 original rules remain attributed to original authors",
+    "pins": "Branch refs are discovery links, not build pins. Preserve existing upstream locks; pin reviewed commits for runtime integration.",
+    "change": "New ABI for semantic ID changes; no silent migration; new model formats require new tests.",
+    "release": "Fail closed on mismatched fingerprints, data integrity, packing or missing evidence; no blanket certification."
+  }
+}
