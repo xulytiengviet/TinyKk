@@ -37,3 +37,7 @@ Respect each upstream license and dataset rights. No model weights, converter, V
 ## v0.2: CVNSS4.0 Neural Lattice Core
 
 [Architecture, corpus pilot and commands](docs/VNT-CORE.md). KokaKola v0.2, Vcorplus verified sample, TriNet candidate graph, real Student neural edge scores and exact KiFa search. Scope: first-order lattice and bounded corpus pilot; no claim of full-context global optimality or general LLM quality.
+
+## v1.0 release candidate engineering track
+
+See [release gates](docs/RELEASE-GATES.md) and [ABI](specs/ABI.md). The new `tinykk` Python package is a separate experimental family (Nano–Edge50); original v0.2 training remains available. No production certification or full-training claim.
