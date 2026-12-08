@@ -1,0 +1,40 @@
+name: Full Vcorplus CPU preparation and training
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        options: [nano,micro,mini,tiny,edge50]
+        default: nano
+      max_steps:
+        description: "0 = complete epoch; otherwise explicit step budget"
+        type: number
+        default: 0
+permissions:
+  contents: read
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/bootstrap.py --only Student kifa B27 TriNet Vcorplus
+      - run: mkdir runs && node --max-old-space-size=2048 scripts/full_data.mjs vendor/Vcorplus/data/v1 runs/full vendor/B27/cvnss.cjs cvnss 0 256
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu && python -m pip install numpy
+      - run: python -m tinykk.train --data runs/full --out runs/full-train --profile "$PROFILE" --max-steps "$STEPS" --batch 1
+        env:
+          PROFILE: ${{ inputs.profile }}
+          STEPS: ${{ inputs.max_steps }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-corpus-metrics
+          path: |
+            runs/full/manifest.json
+            runs/full-train/report.json
+          if-no-files-found: error

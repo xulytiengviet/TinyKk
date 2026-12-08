@@ -16,3 +16,6 @@ python -m tinykk.train --data runs/full --out runs/nano --profile nano --epochs 
 python -m tinykk.train --data runs/full --out runs/edge50 --profile edge50 --epochs 1 --batch 1
 ```
 Use new output directories; QAT is a separate run flag from initialization in this trainer, not automatic float-to-QAT migration. 8GB target is a planning constraint; CI runner is not certified equivalent. Nano for MCU research; edge50 for Linux-class SBC, not typical ESP32 internal RAM. A 50M all-trit payload ideal ~10MB; embeddings and scales add overhead. Full runtime memory unmeasured.
+
+## Integrated pilot additions
+`silver.mjs` derives CVSS/plain restoration paths from original Vcorplus rows without human annotations; report uncovered/duplicate/refused separately. `tinykk.lattice_train` uses frozen neural LM edge scores + structured embeddings, CRF, byte teacher KL and on-policy restricted path reward; this is not an external teacher OPD. `tinykk.packed_model` exports row-packed T5 and executes all linear layers through native scalar C with INT8 activations; nonlinear layers and attention remain Torch. Compiler gate and full-corpus gate are separate manual workflows. Independent quality, actual KK FFI, SIMD, complete full corpus training, and formal proofs still required before final release. Tests do not establish quality or safety of all inputs.

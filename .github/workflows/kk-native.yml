@@ -1,0 +1,26 @@
+name: KokaKola native compiler gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/bootstrap.py --only kokakola
+      - uses: haskell-actions/setup@v2
+        with:
+          enable-stack: true
+          ghc-version: '9.10.3'
+      - run: sudo apt-get update && sudo apt-get install -y alex
+      - run: stack build
+        working-directory: vendor/kokakola
+      - run: stack exec koka -- -e test/kk/ai-core.kk
+        working-directory: vendor/kokakola
+      - run: stack test --test-arguments="--match /kk/"
+        working-directory: vendor/kokakola
