@@ -84,7 +84,9 @@ def main():
         w=path.parent/manifest['checkpoint']
         if digest(w)!=manifest['sha256']:raise ValueError('checkpoint digest mismatch')
         model.load_state_dict(torch.load(w,map_location=device,weights_only=True),strict=True)
+        model.trit(bool(manifest.get('ternary_ste',False)))
     if a.base_manifest:load_manifest(a.base_manifest,m)
+    m.trit(False)
     teacher=None
     if a.teacher_manifest:
         teacher=Student().float().to(device);load_manifest(a.teacher_manifest,teacher);teacher.eval()
