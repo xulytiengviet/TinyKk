@@ -1,0 +1,6 @@
+name = "TinyKkFormal"
+version = "0.1.0"
+defaultTargets = ["TinyKkProofs"]
+[[lean_lib]]
+name = "TinyKkProofs"
+srcDir = "formal"

@@ -1,0 +1,38 @@
+{
+  "full_corpus_integrity": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "full_train_nano": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "full_train_edge50": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "coverage_independent": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "quality_ablation": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "kk_native_ffi": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "native_target_memory": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "security_review": {
+    "status": "pending",
+    "evidence": ""
+  },
+  "formal_refinement": {
+    "status": "pending",
+    "evidence": ""
+  }
+}

@@ -1,0 +1,31 @@
+name: TinyKk corpus integrity and finite proofs
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/audit_corpus.py','formal/**','lakefile.toml','lean-toolchain','.github/workflows/integrity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/bootstrap.py --only Vcorplus
+      - run: python scripts/audit_corpus.py vendor/Vcorplus/data/v1 runs/full-integrity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-corpus-integrity
+          path: runs/full-integrity.json
+          if-no-files-found: error
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - run: lake build
