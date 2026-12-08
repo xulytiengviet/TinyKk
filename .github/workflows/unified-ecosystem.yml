@@ -1,0 +1,37 @@
+name: Unified ecosystem contract
+on:
+  push:
+    paths:
+      - 'specs/unified-ecosystem.v1.json'
+      - 'scripts/verify_unified_ecosystem.py'
+      - 'tinykk/linguistic.py'
+      - 'tinykk/core_contract.py'
+      - 'tinykk/cvnss_rules.v1.json'
+      - '.github/workflows/unified-ecosystem.yml'
+  pull_request:
+    paths:
+      - 'specs/unified-ecosystem.v1.json'
+      - 'scripts/verify_unified_ecosystem.py'
+      - 'tinykk/linguistic.py'
+      - 'tinykk/core_contract.py'
+      - 'tinykk/cvnss_rules.v1.json'
+      - '.github/workflows/unified-ecosystem.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/verify_unified_ecosystem.py
