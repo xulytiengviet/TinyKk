@@ -70,3 +70,9 @@ Trao đổi nguyên văn CQN/UTF-8 và feature IDs có fingerprint; token IDs, t
 
 ## Cơm federation extension v1
 TinyKk is LLS (linguistic leader and teacher); [Cơm](https://github.com/xulytiengviet/com) is the shared data/feature distribution authority, with frozen ABI 2 inherited unchanged from TinyKk. [ViNano](https://github.com/xulytiengviet/ViNano) is the reference student architecture. This extends, rather than rewrites, the immutable unified ecosystem v1.0.0. See [integration](docs/COM-FEDERATION.md).
+
+## Shared Technology Library v1.0.0
+
+**Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI.**
+
+[Danh mục 48 repository](docs/SHARED-LIBRARY.md) · [Machine-readable registry](specs/shared-library.v1.json) · [Verifier](scripts/verify_shared_library.py). This curated registry is not an automatic installer or runtime certification. Existing ABI and dependency pins are unchanged.
