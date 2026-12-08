@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "owner": "xulytiengviet",
+  "commits": {
+    "kokakola": "c9558df25d608bbe56c1b9ff08a95a13ce1251d6",
+    "kifa": "e9dddd339695af16d6d3651c089cf172ceb0f02c",
+    "B27": "f2aa2474dfdd962ccc8841c488ec2a643bc20398",
+    "Student": "837ef5341e7a2d3f28835ab7cd8d1edeceb518b6",
+    "trit-engine": "5585f1b91133a9aa51e2148608e7eda4fec56864",
+    "TriNet": "32163f19a5e5bd0cec27f4db77d1449fd1a2a7fb",
+    "VAI": "26b0d59337962e10a8e33a9139be71523501f18c",
+    "Vcorplus": "3396ce719fcc26e56eb238523d07c8bd0659d2ce",
+    "Tokenizer": "636eadc6cbb74d6359ae5061d91d53e74481564b"
+  },
+  "converter_sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708"
+}

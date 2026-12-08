@@ -1,0 +1,32 @@
+{"split":"train","kind":"cpt","lang":"vi","group":"train-vi-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Tiếng Việt có thanh điệu."}
+{"split":"train","kind":"cpt","lang":"vi","group":"train-vi-1","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Dữ liệu cần được kiểm chứng."}
+{"split":"train","kind":"cpt","lang":"vi","group":"train-vi-2","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Hà Nội là thủ đô của Việt Nam."}
+{"split":"train","kind":"cpt","lang":"vi","group":"train-vi-3","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Cây xanh cần ánh sáng."}
+{"split":"train","kind":"cpt","lang":"vi","group":"train-vi-4","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Nước có thể tồn tại ở thể rắn."}
+{"split":"dev","kind":"cpt","lang":"vi","group":"dev-vi-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Mỗi âm tiết có thanh điệu."}
+{"split":"dev","kind":"cpt","lang":"vi","group":"dev-vi-1","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Cần kiểm tra dữ liệu trước khi học."}
+{"split":"test","kind":"cpt","lang":"vi","group":"test-vi-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Tiếng Việt có nhiều phương ngữ."}
+{"split":"test","kind":"cpt","lang":"vi","group":"test-vi-1","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Khoa học cần bằng chứng."}
+{"split":"train","kind":"cpt","lang":"en","group":"train-en-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Science requires evidence."}
+{"split":"train","kind":"cpt","lang":"en","group":"train-en-1","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"A program needs tests."}
+{"split":"train","kind":"cpt","lang":"en","group":"train-en-2","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Water is a chemical substance."}
+{"split":"train","kind":"cpt","lang":"en","group":"train-en-3","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Data should be checked."}
+{"split":"dev","kind":"cpt","lang":"en","group":"dev-en-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"Evidence supports a claim."}
+{"split":"test","kind":"cpt","lang":"en","group":"test-en-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","text":"A test checks a program."}
+{"split":"train","kind":"choice","lang":"vi","group":"train-math-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"2 + 3 bằng bao nhiêu? A: 5; B: 6; C: 7.","answer":"A"}
+{"split":"train","kind":"choice","lang":"vi","group":"train-math-1","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"4 + 1 bằng bao nhiêu? A: 6; B: 5; C: 7.","answer":"B"}
+{"split":"train","kind":"choice","lang":"vi","group":"train-math-2","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"6 + 2 bằng bao nhiêu? A: 9; B: 10; C: 8.","answer":"C"}
+{"split":"train","kind":"choice","lang":"vi","group":"train-math-3","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"3 + 4 bằng bao nhiêu? A: 7; B: 8; C: 9.","answer":"A"}
+{"split":"train","kind":"choice","lang":"vi","group":"train-math-4","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"8 + 1 bằng bao nhiêu? A: 10; B: 9; C: 11.","answer":"B"}
+{"split":"train","kind":"choice","lang":"vi","group":"train-math-5","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"2 + 2 bằng bao nhiêu? A: 5; B: 6; C: 4.","answer":"C"}
+{"split":"dev","kind":"choice","lang":"vi","group":"dev-math-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"5 + 4 bằng bao nhiêu? A: 10; B: 9; C: 11.","answer":"B"}
+{"split":"dev","kind":"choice","lang":"vi","group":"dev-math-1","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"1 + 3 bằng bao nhiêu? A: 5; B: 6; C: 4.","answer":"C"}
+{"split":"test","kind":"choice","lang":"vi","group":"test-math-0","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"6 + 3 bằng bao nhiêu? A: 10; B: 9; C: 11.","answer":"B"}
+{"split":"test","kind":"choice","lang":"vi","group":"test-math-1","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"7 + 2 bằng bao nhiêu? A: 10; B: 11; C: 9.","answer":"C"}
+{"split":"train","kind":"long","lang":"vi","group":"train-long","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"Hồ sơ A: cam. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Hồ sơ B: mận. Hồ sơ A ghi gì?","answer":"cam"}
+{"split":"dev","kind":"long","lang":"vi","group":"dev-long","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"Hồ sơ A: ổi. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Hồ sơ B: xoài. Hồ sơ A ghi gì?","answer":"ổi"}
+{"split":"test","kind":"long","lang":"vi","group":"test-long","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"Hồ sơ A: lê. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Thông tin phụ: không dùng. Hồ sơ B: đào. Hồ sơ A ghi gì?","answer":"lê"}
+{"split":"train","kind":"sft","lang":"vi","group":"train-qa-Màu của lá cây thường là gì?","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"Màu của lá cây thường là gì?","answer":"xanh"}
+{"split":"train","kind":"sft","lang":"vi","group":"train-qa-Một tuần có mấy ngày?","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"Một tuần có mấy ngày?","answer":"bảy"}
+{"split":"dev","kind":"sft","lang":"vi","group":"dev-qa-Mặt trời mọc hướng nào?","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"Mặt trời mọc hướng nào?","answer":"đông"}
+{"split":"test","kind":"sft","lang":"vi","group":"test-qa-Nước biển thường có vị gì?","source":"TinyKk synthetic author-created fixture","license":"CC0-1.0","prompt":"Nước biển thường có vị gì?","answer":"mặn"}

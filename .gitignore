@@ -1,0 +1,6 @@
+vendor/
+private/
+runs/
+__pycache__/
+*.pyc
+.venv/
