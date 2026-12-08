@@ -77,4 +77,4 @@ TinyKk is LLS (linguistic leader and teacher); [Cơm](https://github.com/xulytie
 
 [Danh mục 49 repository](docs/SHARED-LIBRARY.md) · [Machine-readable registry](specs/shared-library.v1.json) · [Verifier](scripts/verify_shared_library.py). This curated registry is not an automatic installer or runtime certification. Existing ABI and dependency pins are unchanged.
 
-[ViCore](https://github.com/xulytiengviet/vicore) is the L4 integration SDK for the published five-layer architecture; frozen ABI remains owned by TinyKk. Its v0.1 SDK uses an immutable v1.0 registry snapshot; newer catalog revisions need an explicit pin update.
+[ViCore](https://github.com/xulytiengviet/vicore) is the L4 integration SDK for the published five-layer architecture; frozen ABI remains owned by TinyKk. Its v0.1 SDK uses the immutable 49-project v1.1.0 registry snapshot; newer catalog revisions need an explicit pin update.
