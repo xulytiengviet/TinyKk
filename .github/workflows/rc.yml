@@ -31,7 +31,7 @@ jobs:
       - run: cc -std=c11 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all native/trit.c native/fuzz.c -o /tmp/tinykk-fuzz && /tmp/tinykk-fuzz
       - run: python scripts/vcor_sample.py --out runs/silver-source.jsonl --train 128 --eval 64
       - run: node scripts/silver.mjs runs/silver-source.jsonl runs/rc-data/lexicon.json runs/silver.json vendor/B27/cvnss.cjs
-      - run: python -m tinykk.lattice_train --silver runs/silver.json --checkpoint runs/rc-nano/resume.pt --out runs/rc-lattice --steps 8
+      - run: python -m tinykk.lattice_train --silver runs/silver.json --checkpoint runs/rc-nano/resume.pt --out runs/rc-lattice --steps 100
       - run: node scripts/restore.mjs vendor/B27/cvnss.cjs runs/rc-data/lexicon.json runs/rc-nano/resume.pt runs/rc-lattice/ranker.pt cvss "Lij hoal"
       - run: python -m tinykk.packed_model --checkpoint runs/rc-nano/resume.pt --out runs/rc-packed --lib /tmp/libtinykk.so
       - uses: actions/upload-artifact@v4

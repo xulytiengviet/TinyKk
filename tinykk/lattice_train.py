@@ -1,11 +1,16 @@
-"""Train structured candidate scorer on silver paths; frozen real LM edge scores."""
-import argparse,json,random
+"""Train a structured ranker on silver paths, calibrate on dev, test once."""
+import argparse,json,random,hashlib
 from pathlib import Path
 import torch
 from torch.nn import functional as F
 from .model import TinyKk
-from .structured import Ranker,crf_loss,viterbi,partition
+from .structured import Ranker,crf_loss,viterbi
 from .distill import ByteTeacher,candidate_kd,path_rl
+def digest(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for b in iter(lambda:f.read(1<<20),b''):h.update(b)
+    return h.hexdigest()
 def neural(m,edges):
     xs=[];ys=[]
     for e in edges:
@@ -23,29 +28,29 @@ def main():
     src=json.loads(a.silver.read_text());data=src['data']
     if not all(data.values()):raise ValueError('empty silver strata')
     train=data['train'];teacher=ByteTeacher(' '.join(r['gold']) for r in train);ranker=Ranker();opt=torch.optim.AdamW(ranker.parameters(),lr=.002)
-    # Cache only bounded pilot examples; freeze LM.
     cache={s:[neural(m,r['edges']) for r in rows] for s,rows in data.items()}
-    def evaluate():
-        report={}
-        with torch.no_grad():
-            for split in ('validation','test'):
-                rows=data[split];base=hybrid=0;amb_correct=amb_n=0
-                for r,z in zip(rows,cache[split]):
-                    es=r['edges'];gold=r['gold'];b=viterbi(es,z)[1];h=viterbi(es,z+ranker(es))[1]
-                    base+=b==gold;hybrid+=h==gold
-                    for i,w in enumerate(gold):
-                        if len({e['w'] for e in es if e['t']==i})>1:amb_n+=1;amb_correct+=h[i]==w
-                n=src['stats'][split]['attempted']
-                report[split]={'attempted':n,'covered':len(rows),'base_exact':base,'hybrid_exact':hybrid,'end_to_end_hybrid':hybrid/n if n else None,'conditional_hybrid':hybrid/len(rows),'ambiguous_slot_accuracy':amb_correct/amb_n if amb_n else None}
-        return report
-    before=evaluate()
+    @torch.no_grad()
+    def evaluate(split,weight):
+        rows=data[split];base=hybrid=0;amb_correct=amb_n=0
+        for r,z in zip(rows,cache[split]):
+            es=r['edges'];gold=r['gold'];b=viterbi(es,z)[1];h=viterbi(es,z+weight*ranker(es))[1]
+            base+=b==gold;hybrid+=h==gold
+            for i,w in enumerate(gold):
+                if len({e['w'] for e in es if e['t']==i})>1:amb_n+=1;amb_correct+=h[i]==w
+        n=src['stats'][split]['attempted']
+        return {'attempted':n,'covered':len(rows),'base_exact':base,'hybrid_exact':hybrid,'end_to_end_hybrid':hybrid/n if n else None,'conditional_hybrid':hybrid/len(rows),'ambiguous_slot_accuracy':amb_correct/amb_n if amb_n else None}
+    before=evaluate('validation',0.)
     for i in range(a.steps):
         j=rng.randrange(len(train));r=train[j];es=r['edges'];z=cache['train'][j]+ranker(es)
         obj=crf_loss(es,z,r['gold'])+.1*candidate_kd(es,z,teacher)+.05*path_rl(es,z,r['gold'],teacher)
         if not torch.isfinite(obj):raise RuntimeError('nonfinite lattice loss')
         opt.zero_grad();obj.backward();torch.nn.utils.clip_grad_norm_(ranker.parameters(),1,error_if_nonfinite=True);opt.step()
-    after=evaluate();a.out.mkdir(parents=True,exist_ok=False)
-    torch.save(ranker.state_dict(),a.out/'ranker.pt')
-    report={'schema':1,'source':'silver source recovery, no external teacher','train':len(train),'steps':a.steps,'stats':src['stats'],'before':before,'after':after}
+    candidates=[0.,.1,.25,.5,1.]
+    dev=[evaluate('validation',w) for w in candidates]
+    best=max(range(len(candidates)),key=lambda i:(dev[i]['hybrid_exact'],-candidates[i]));weight=candidates[best]
+    after={'validation':dev[best],'test':evaluate('test',weight)}
+    a.out.mkdir(parents=True,exist_ok=False)
+    torch.save({'state':ranker.state_dict(),'weight':weight,'base_sha256':digest(a.checkpoint)},a.out/'ranker.pt')
+    report={'schema':2,'source':'silver source recovery, internal byte teacher','train':len(train),'steps':a.steps,'stats':src['stats'],'before_dev':before,'validation_candidates':dict(zip(map(str,candidates),[x['hybrid_exact'] for x in dev])),'selected_weight':weight,'after':after}
     (a.out/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
 if __name__=='__main__':main()

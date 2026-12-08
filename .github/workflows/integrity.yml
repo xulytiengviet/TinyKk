@@ -2,7 +2,7 @@ name: TinyKk corpus integrity and finite proofs
 on:
   push:
     branches: [main]
-    paths: ['scripts/audit_corpus.py','formal/**','lakefile.toml','lean-toolchain','.github/workflows/integrity.yml']
+    paths: ['scripts/audit_corpus.py','formal/**','lakefile.toml','lake-manifest.json','lean-toolchain','.github/workflows/integrity.yml']
   workflow_dispatch:
 permissions:
   contents: read
