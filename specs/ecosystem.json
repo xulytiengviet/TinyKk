@@ -96,5 +96,10 @@
       "revision": "0455422f8b331c3b203b54f96853a9e6b2dbbec6",
       "contract": "https://github.com/xulytiengviet/com/blob/0455422f8b331c3b203b54f96853a9e6b2dbbec6/docs/FEDERATION.md"
     }
-  ]
+  ],
+  "shared_library": {
+    "path": "specs/shared-library.v1.json",
+    "schema": "cvnss.shared-library/1",
+    "policy": "Expanded discovery catalog; existing runtime dependency pins and statuses remain authoritative; do not auto-install."
+  }
 }
