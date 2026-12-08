@@ -16,4 +16,4 @@ test('local assets and license',()=>{
  assert(!/<script[^>]*src="https?:/i.test(html));
 });
 
-test('ViNano compatibility panel distinguishes status and ABI',()=>{assert(html.includes('0,9568×')&&html.includes('FAIL ≥1,10×')&&html.includes('48003175160')&&html.includes('T5 row-pack INT8 không phải VNN1 global-pack FP32'));});
+test('ViNano compatibility panel distinguishes status and ABI',()=>{assert(html.includes('0,9568×')&&html.includes('1,1469×')&&html.includes('PASS ≥1,10× (pilot)')&&html.includes('48003175160')&&html.includes('T5 row-pack INT8 không phải VNN1 global-pack FP32'));});
